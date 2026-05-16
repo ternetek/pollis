@@ -1,26 +1,230 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg-primary: #fffdf7;
+  --color-bg-secondary: #fff6df;
+  --color-bg-tertiary: #f1efe8;
+  --color-text-primary: #2d250f;
+  --color-text-secondary: #5f5e5a;
+  --color-text-hint: #888780;
+  --color-border: rgba(133, 79, 11, 0.18);
+  --color-border-strong: rgba(133, 79, 11, 0.4);
+  --color-accent: #854f0b;
+  --color-accent-bg: #faeeda;
+  --color-accent-text: #633806;
+  --color-coral-50: #faece7;
+  --color-coral-600: #993c1d;
+
+  --pollis-yellow: #fbb936;
+  --pollis-orange: #f48a1a;
+  --pollis-yellow-soft: #ffe6a8;
+
+  --menu-price-ink: #2d250f;
+
+  --cat-amber-bg: #faeeda;
+  --cat-amber-border: rgba(186, 117, 23, 0.32);
+  --cat-amber-text: #633806;
+  --cat-amber-solid: #ba7517;
+
+  --cat-coral-bg: #faece7;
+  --cat-coral-border: rgba(153, 60, 29, 0.32);
+  --cat-coral-text: #712b13;
+  --cat-coral-solid: #d85a30;
+
+  --cat-pink-bg: #fbeaf0;
+  --cat-pink-border: rgba(153, 53, 86, 0.32);
+  --cat-pink-text: #72243e;
+  --cat-pink-solid: #d4537e;
+
+  --cat-purple-bg: #eeedfe;
+  --cat-purple-border: rgba(83, 74, 183, 0.32);
+  --cat-purple-text: #3c3489;
+  --cat-purple-solid: #7f77dd;
+
+  --cat-teal-bg: #e1f5ee;
+  --cat-teal-border: rgba(15, 110, 86, 0.32);
+  --cat-teal-text: #085041;
+  --cat-teal-solid: #1d9e75;
+
+  --border-radius-sm: 6px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 14px;
+  --border-radius-xl: 22px;
+  --border-radius-2xl: 28px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-bg-primary: #1a1a18;
+    --color-bg-secondary: #211f1b;
+    --color-bg-tertiary: #2a2823;
+    --color-text-primary: #faeeda;
+    --color-text-secondary: #d0c8b8;
+    --color-text-hint: #aaa18f;
+    --color-border: rgba(244, 220, 160, 0.18);
+    --color-border-strong: rgba(244, 220, 160, 0.4);
+    --color-accent: #fbb936;
+    --color-accent-bg: rgba(251, 185, 54, 0.18);
+    --color-accent-text: #faeeda;
+    --color-coral-50: rgba(216, 90, 48, 0.22);
+    --color-coral-600: #f0997b;
+
+    --cat-amber-bg: rgba(251, 185, 54, 0.16);
+    --cat-amber-border: rgba(251, 185, 54, 0.4);
+    --cat-amber-text: #f8e0a8;
+    --cat-amber-solid: #fbb936;
+
+    --cat-coral-bg: rgba(216, 90, 48, 0.18);
+    --cat-coral-border: rgba(240, 153, 123, 0.4);
+    --cat-coral-text: #f6c7b3;
+    --cat-coral-solid: #f0997b;
+
+    --cat-pink-bg: rgba(212, 83, 126, 0.18);
+    --cat-pink-border: rgba(237, 147, 177, 0.4);
+    --cat-pink-text: #f6c3d3;
+    --cat-pink-solid: #ed93b1;
+
+    --cat-purple-bg: rgba(127, 119, 221, 0.18);
+    --cat-purple-border: rgba(175, 169, 236, 0.4);
+    --cat-purple-text: #d5d2f6;
+    --cat-purple-solid: #afa9ec;
+
+    --cat-teal-bg: rgba(29, 158, 117, 0.18);
+    --cat-teal-border: rgba(93, 202, 165, 0.4);
+    --cat-teal-text: #bce6d5;
+    --cat-teal-solid: #5dcaa5;
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+  background:
+    radial-gradient(at 8% 6%, rgba(251, 185, 54, 0.28) 0, transparent 48%),
+    radial-gradient(at 88% 14%, rgba(244, 138, 26, 0.16) 0, transparent 52%),
+    radial-gradient(at 70% 88%, rgba(212, 83, 126, 0.12) 0, transparent 50%),
+    var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), sans-serif;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+  font-feature-settings: "ss01" on;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--pollis-orange);
+  outline-offset: 3px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+.reveal {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-stagger > * {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.reveal-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.reveal-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.reveal-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.reveal-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.reveal-stagger > *:nth-child(6) { animation-delay: 300ms; }
+.reveal-stagger > *:nth-child(7) { animation-delay: 360ms; }
+.reveal-stagger > *:nth-child(8) { animation-delay: 420ms; }
+
+.menu-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.08rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--border-radius-md);
+  background: var(--pollis-yellow);
+  color: var(--menu-price-ink);
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.125rem, 4.2vw, 1.375rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  border: 0.5px solid rgba(45, 37, 15, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+
+.menu-price-currency {
+  font-size: 0.72em;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+@media (prefers-color-scheme: dark) {
+  .menu-price {
+    border-color: rgba(45, 37, 15, 0.55);
+    box-shadow: none;
+  }
+}
+
+.float-mascot {
+  animation: float 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.menu-row {
+  transition: background-color 0.15s ease;
+}
+
+.menu-row:hover {
+  background: color-mix(in srgb, var(--color-accent-bg) 55%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .menu-row:hover {
+    background: color-mix(in srgb, var(--pollis-orange) 12%, transparent);
+  }
+}
+
+.dotted-bg {
+  background-image: radial-gradient(
+    circle,
+    rgba(133, 79, 11, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
 }
